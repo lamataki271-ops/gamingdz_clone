@@ -1,0 +1,10 @@
+import { NextResponse } from 'next/server';
+import { cookies } from 'next/headers';
+
+export async function POST() {
+    const cookieStore = await cookies();
+    cookieStore.delete('auth_session');
+    cookieStore.delete('admin_session');
+
+    return NextResponse.json({ message: 'Logged out successfully' });
+}
